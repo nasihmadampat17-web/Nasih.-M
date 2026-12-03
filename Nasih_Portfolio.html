@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nasih — Diploma in Mechanical Engineering | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            steel: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#090d16',
+            },
+            ambermech: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .blueprint-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .dark .blueprint-grid {
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable-area, #cv-printable-area * {
+        visibility: visible;
+      }
+      #cv-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-steel-50 text-steel-900 dark:bg-steel-950 dark:text-steel-100 font-sans antialiased transition-colors duration-200 blueprint-grid">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-steel-50/85 dark:bg-steel-950/85 border-b border-steel-200 dark:border-steel-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-steel-900 dark:bg-ambermech-500 text-white dark:text-steel-950 flex items-center justify-center font-display font-bold text-lg tracking-tight">
+          N
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg tracking-tight block leading-none">NASIH</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-steel-500 dark:text-steel-400">Mech. Engg.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-steel-600 dark:text-steel-300">
+        <a href="#about" class="hover:text-ambermech-600 dark:hover:text-ambermech-400 transition-colors">Objective</a>
+        <a href="#education" class="hover:text-ambermech-600 dark:hover:text-ambermech-400 transition-colors">Education</a>
+        <a href="#skills" class="hover:text-ambermech-600 dark:hover:text-ambermech-400 transition-colors">Technical Skills</a>
+        <a href="#project" class="hover:text-ambermech-600 dark:hover:text-ambermech-400 transition-colors">Project</a>
+        <a href="#interests" class="hover:text-ambermech-600 dark:hover:text-ambermech-400 transition-colors">Interests</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" aria-label="Toggle color theme" class="p-2 rounded-lg border border-steel-200 dark:border-steel-800 hover:bg-steel-100 dark:hover:bg-steel-900 text-steel-700 dark:text-steel-300 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button onclick="openCvModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-steel-900 dark:bg-ambermech-500 text-white dark:text-steel-950 text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>CV View / Print</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-steel-200 dark:border-steel-800 text-steel-700 dark:text-steel-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-steel-200 dark:border-steel-800 bg-steel-50 dark:bg-steel-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5 text-steel-700 dark:text-steel-300">Objective</a>
+      <a href="#education" class="block py-1.5 text-steel-700 dark:text-steel-300">Education</a>
+      <a href="#skills" class="block py-1.5 text-steel-700 dark:text-steel-300">Technical Skills</a>
+      <a href="#project" class="block py-1.5 text-steel-700 dark:text-steel-300">Project</a>
+      <a href="#interests" class="block py-1.5 text-steel-700 dark:text-steel-300">Interests & Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-20">
+
+    <!-- Hero & Career Objective Section -->
+    <section id="about" class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ambermech-500/15 border border-ambermech-500/30 text-ambermech-600 dark:text-ambermech-400 font-mono text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-ambermech-500 animate-pulse"></span>
+          <span>DIPLOMA IN MECHANICAL ENGINEERING • FRESHER</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-steel-900 dark:text-white leading-[1.1]">
+          Hi, I'm <span class="text-ambermech-600 dark:text-ambermech-400">Nasih</span>.
+        </h1>
+
+        <p class="text-base sm:text-lg text-steel-600 dark:text-steel-300 leading-relaxed max-w-2xl">
+          Motivated final-year Diploma in Mechanical Engineering student seeking an entry-level opportunity in the engineering industry. Possess foundational knowledge of <strong class="font-semibold text-steel-900 dark:text-white">AutoCAD, CNC technology, workshop practices, and MS Office</strong>. Eager to apply technical knowledge, gain practical industrial experience, and contribute positively to an organization.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#contact" class="px-5 py-2.5 rounded-lg bg-steel-900 dark:bg-ambermech-500 text-white dark:text-steel-950 font-semibold text-sm hover:opacity-90 transition-opacity">
+            Get in Touch
+          </a>
+          <a href="#project" class="px-5 py-2.5 rounded-lg border border-steel-300 dark:border-steel-700 bg-white dark:bg-steel-900 text-steel-800 dark:text-steel-200 font-semibold text-sm hover:border-ambermech-500 transition-colors">
+            Explore Academic Project
+          </a>
+        </div>
+      </div>
+
+      <!-- Engineering Spec Card -->
+      <div class="lg:col-span-5 bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl p-6 shadow-sm relative overflow-hidden">
+        <div class="flex items-center justify-between border-b border-steel-200 dark:border-steel-800 pb-4 mb-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-steel-500 dark:text-steel-400">Candidate Spec Sheet</span>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Available for Hire</span>
+        </div>
+
+        <dl class="space-y-3.5 text-sm">
+          <div class="flex justify-between items-center py-1 border-b border-steel-100 dark:border-steel-800/70">
+            <dt class="font-mono text-xs text-steel-500 dark:text-steel-400">LOCATION</dt>
+            <dd class="font-medium text-steel-900 dark:text-steel-100">Kerala, India</dd>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-steel-100 dark:border-steel-800/70">
+            <dt class="font-mono text-xs text-steel-500 dark:text-steel-400">QUALIFICATION</dt>
+            <dd class="font-medium text-steel-900 dark:text-steel-100">Diploma in Mech. Engg.</dd>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-steel-100 dark:border-steel-800/70">
+            <dt class="font-mono text-xs text-steel-500 dark:text-steel-400">STATUS</dt>
+            <dd class="font-medium text-steel-900 dark:text-steel-100">Final Year — Pursuing</dd>
+          </div>
+          <div class="flex justify-between items-center py-1 border-b border-steel-100 dark:border-steel-800/70">
+            <dt class="font-mono text-xs text-steel-500 dark:text-steel-400">PHONE</dt>
+            <dd class="flex items-center gap-2">
+              <a href="tel:+917994066730" class="font-mono font-medium text-steel-900 dark:text-steel-100 hover:text-ambermech-600">7994066730</a>
+              <button onclick="copyText('7994066730', this)" class="text-xs px-2 py-0.5 rounded bg-steel-100 dark:bg-steel-800 hover:bg-ambermech-500/20 text-steel-600 dark:text-steel-300 font-mono transition-colors">Copy</button>
+            </dd>
+          </div>
+          <div class="flex justify-between items-center py-1">
+            <dt class="font-mono text-xs text-steel-500 dark:text-steel-400">EMAIL</dt>
+            <dd class="flex items-center gap-2">
+              <a href="mailto:nasihmadampat17@gmail.com" class="font-mono text-xs sm:text-sm font-medium text-steel-900 dark:text-steel-100 hover:text-ambermech-600 truncate max-w-[175px] sm:max-w-none">nasihmadampat17@gmail.com</a>
+              <button onclick="copyText('nasihmadampat17@gmail.com', this)" class="text-xs px-2 py-0.5 rounded bg-steel-100 dark:bg-steel-800 hover:bg-ambermech-500/20 text-steel-600 dark:text-steel-300 font-mono transition-colors">Copy</button>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-steel-200 dark:bg-steel-800 text-steel-700 dark:text-steel-300">01</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Diploma -->
+        <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl p-6 flex flex-col justify-between hover:border-ambermech-500/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-ambermech-500/15 text-ambermech-600 dark:text-ambermech-400">
+                Final Year — Pursuing
+              </span>
+              <span class="font-mono text-xs text-steel-500 dark:text-steel-400">Kerala</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-steel-900 dark:text-white">
+              Diploma in Mechanical Engineering
+            </h3>
+            <p class="text-steel-600 dark:text-steel-300 font-medium mt-1">
+              SSM Polytechnic College
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-steel-100 dark:border-steel-800 flex items-center justify-between text-xs font-mono text-steel-500 dark:text-steel-400">
+            <span>POLYTECHNIC DIPLOMA</span>
+            <span>MECHANICAL STREAM</span>
+          </div>
+        </div>
+
+        <!-- SSLC -->
+        <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl p-6 flex flex-col justify-between hover:border-ambermech-500/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                Completed
+              </span>
+              <span class="font-mono text-xs text-steel-500 dark:text-steel-400">Secondary Education</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-steel-900 dark:text-white">
+              SSLC (Secondary School Leaving Certificate)
+            </h3>
+            <p class="text-steel-600 dark:text-steel-300 font-medium mt-1">
+              PKMMHSS Higher Secondary School
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-steel-100 dark:border-steel-800 flex items-center justify-between text-xs font-mono text-steel-500 dark:text-steel-400">
+            <span>HIGH SCHOOL</span>
+            <span>KERALA BOARD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Core Knowledge -->
+    <section id="skills" class="space-y-8">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-steel-200 dark:bg-steel-800 text-steel-700 dark:text-steel-300">02</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Technical Skills & Domain Knowledge</h2>
+      </div>
+
+      <!-- Practical Tools & Software -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-xl p-5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-ambermech-500/15 text-ambermech-600 dark:text-ambermech-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg">AutoCAD</h3>
+          <p class="text-sm text-steel-600 dark:text-steel-400 leading-relaxed">
+            Basic 2D drafting, geometric layouts, and engineering drawings.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-xl p-5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-ambermech-500/15 text-ambermech-600 dark:text-ambermech-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg">CNC Technology</h3>
+          <p class="text-sm text-steel-600 dark:text-steel-400 leading-relaxed">
+            Basic knowledge of CNC machines, tooling setup, and machining processes.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-xl p-5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-ambermech-500/15 text-ambermech-600 dark:text-ambermech-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg">Workshop Practices</h3>
+          <p class="text-sm text-steel-600 dark:text-steel-400 leading-relaxed">
+            Basic machining, fitting, bench work, and standard workshop operations.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-xl p-5 space-y-3">
+          <div class="w-10 h-10 rounded-lg bg-ambermech-500/15 text-ambermech-600 dark:text-ambermech-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg">MS Office</h3>
+          <p class="text-sm text-steel-600 dark:text-steel-400 leading-relaxed">
+            Documentation, reporting, and data organization in Word, Excel, and PowerPoint.
+          </p>
+        </div>
+      </div>
+
+      <!-- Core Mechanical Knowledge Matrix -->
+      <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <h3 class="font-display font-bold text-lg">Core Mechanical Engineering Knowledge</h3>
+          <span class="font-mono text-xs text-steel-500 dark:text-steel-400">7 FUNDAMENTAL SUBJECTS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            Manufacturing Technology
+          </div>
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            Engineering Drawing
+          </div>
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            Machine Tools & Operations
+          </div>
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            Material Science
+          </div>
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            CNC Machining
+          </div>
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            Mechanical Maintenance
+          </div>
+          <div class="px-3.5 py-2.5 rounded-lg bg-steel-50 dark:bg-steel-950 border border-steel-200/80 dark:border-steel-800 flex items-center gap-2.5 text-sm font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-ambermech-500"></span>
+            Workshop Technology
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Project Section -->
+    <section id="project" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-steel-200 dark:bg-steel-800 text-steel-700 dark:text-steel-300">03</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Academic Project</h2>
+      </div>
+
+      <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl overflow-hidden shadow-sm">
+        <div class="grid lg:grid-cols-12">
+          <!-- Visual Blueprint Diagram -->
+          <div class="lg:col-span-5 bg-steel-900 text-steel-100 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-steel-800">
+            <div class="flex items-center justify-between font-mono text-xs text-steel-400">
+              <span>PRJ-01 // AUTOMATION</span>
+              <span>SYSTEM SCHEMATIC</span>
+            </div>
+
+            <!-- Custom Mechanical Vending Schematic SVG -->
+            <div class="my-6 flex items-center justify-center">
+              <svg class="w-full max-w-[260px] h-auto text-ambermech-400" viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="1.5">
+                <!-- Outer Cabinet -->
+                <rect x="30" y="15" width="180" height="230" rx="8" stroke="#94a3b8" stroke-width="2"/>
+                <!-- Display Window -->
+                <rect x="46" y="32" width="104" height="125" rx="4" stroke="#fbbf24" stroke-dasharray="3 2"/>
+                <!-- Spiral Coils & Items -->
+                <circle cx="72" cy="60" r="10" stroke="#fbbf24"/>
+                <circle cx="122" cy="60" r="10" stroke="#fbbf24"/>
+                <line x1="52" y1="74" x2="144" y2="74" stroke="#64748b"/>
+                <circle cx="72" cy="100" r="10" stroke="#fbbf24"/>
+                <circle cx="122" cy="100" r="10" stroke="#fbbf24"/>
+                <line x1="52" y1="114" x2="144" y2="114" stroke="#64748b"/>
+                <circle cx="72" cy="138" r="10" stroke="#fbbf24"/>
+                <circle cx="122" cy="138" r="10" stroke="#fbbf24"/>
+                <!-- Control Keypad Panel -->
+                <rect x="160" y="45" width="36" height="75" rx="3" stroke="#94a3b8"/>
+                <rect x="166" y="53" width="24" height="12" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24"/>
+                <circle cx="172" cy="76" r="2" fill="#94a3b8"/>
+                <circle cx="184" cy="76" r="2" fill="#94a3b8"/>
+                <circle cx="172" cy="86" r="2" fill="#94a3b8"/>
+                <circle cx="184" cy="86" r="2" fill="#94a3b8"/>
+                <circle cx="172" cy="96" r="2" fill="#94a3b8"/>
+                <circle cx="184" cy="96" r="2" fill="#94a3b8"/>
+                <!-- Dispensing Chute -->
+                <rect x="46" y="175" width="148" height="45" rx="4" stroke="#94a3b8" stroke-width="2"/>
+                <path d="M65 197h110" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="font-mono text-xs text-steel-400 flex items-center justify-between">
+              <span>INPUT: USER SELECTION</span>
+              <span>OUTPUT: DISPENSE</span>
+            </div>
+          </div>
+
+          <!-- Project Details & Interactive Notes -->
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-ambermech-600 dark:text-ambermech-400 font-semibold">
+                <span>FINAL YEAR DIPLOMA PROJECT</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-steel-900 dark:text-white">
+                Automatic Vending Machine
+              </h3>
+              <p class="text-steel-600 dark:text-steel-300 leading-relaxed">
+                An academic engineering project focused on an automated vending system designed to dispense selected products through a structured, user-operated process. The project applies core mechanical fabrication and electro-mechanical principles to understand automated dispensing mechanisms.
+              </p>
+
+              <!-- Key Engineering Pillars -->
+              <div class="grid sm:grid-cols-3 gap-3 pt-2">
+                <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800">
+                  <span class="font-mono text-[11px] text-steel-500 block">MECHANISM</span>
+                  <span class="font-semibold text-sm">Automated Dispensing</span>
+                </div>
+                <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800">
+                  <span class="font-mono text-[11px] text-steel-500 block">INTERFACE</span>
+                  <span class="font-semibold text-sm">User-Operated Selection</span>
+                </div>
+                <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800">
+                  <span class="font-mono text-[11px] text-steel-500 block">APPLICATION</span>
+                  <span class="font-semibold text-sm">Industrial & Retail Tech</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expandable / Editable Project Specifications (Directly supports CV's "Project details to add") -->
+            <div class="pt-4 border-t border-steel-200 dark:border-steel-800">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-steel-500 dark:text-steel-400">Technical Project Notes</span>
+                <button id="toggle-specs-btn" onclick="toggleProjectEditor()" class="text-xs font-mono font-semibold text-ambermech-600 dark:text-ambermech-400 hover:underline">
+                  + Customize Project Details
+                </button>
+              </div>
+
+              <div id="project-specs-display" class="mt-3 text-sm text-steel-600 dark:text-steel-300 space-y-1.5">
+                <p><strong class="text-steel-900 dark:text-white">Role & Scope:</strong> <span id="disp-role">Mechanical design, frame fabrication, and assembly testing</span></p>
+                <p><strong class="text-steel-900 dark:text-white">Components & Materials:</strong> <span id="disp-components">Sheet metal enclosure, dispensing coils, DC geared motors, selection switches</span></p>
+                <p><strong class="text-steel-900 dark:text-white">Operation Flow:</strong> <span id="disp-operation">User selects item code → Control unit actuates motor rotation → Product drops into collection chute</span></p>
+              </div>
+
+              <form id="project-specs-form" onsubmit="saveProjectSpecs(event)" class="hidden mt-4 space-y-3 bg-steel-50 dark:bg-steel-950 p-4 rounded-xl border border-steel-200 dark:border-steel-800">
+                <div>
+                  <label class="block font-mono text-xs text-steel-500 mb-1">Your Specific Role</label>
+                  <input id="inp-role" type="text" value="Mechanical design, frame fabrication, and assembly testing" class="w-full px-3 py-1.5 text-sm rounded-lg border border-steel-300 dark:border-steel-700 bg-white dark:bg-steel-900">
+                </div>
+                <div>
+                  <label class="block font-mono text-xs text-steel-500 mb-1">Components / Materials Used</label>
+                  <input id="inp-components" type="text" value="Sheet metal enclosure, dispensing coils, DC geared motors, selection switches" class="w-full px-3 py-1.5 text-sm rounded-lg border border-steel-300 dark:border-steel-700 bg-white dark:bg-steel-900">
+                </div>
+                <div>
+                  <label class="block font-mono text-xs text-steel-500 mb-1">Control System & Operation</label>
+                  <input id="inp-operation" type="text" value="User selects item code → Control unit actuates motor rotation → Product drops into collection chute" class="w-full px-3 py-1.5 text-sm rounded-lg border border-steel-300 dark:border-steel-700 bg-white dark:bg-steel-900">
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="toggleProjectEditor()" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-steel-300 dark:border-steel-700">Cancel</button>
+                  <button type="submit" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-ambermech-500 text-steel-950">Update Portfolio & CV</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Interests & Soft Skills -->
+    <section id="interests" class="grid md:grid-cols-2 gap-8">
+      <!-- Career Interests -->
+      <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-steel-200 dark:bg-steel-800 text-steel-700 dark:text-steel-300">04</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold">Career Interests</h2>
+        </div>
+        <p class="text-sm text-steel-600 dark:text-steel-400">
+          Target entry-level roles and industrial domains aligned with my mechanical engineering training:
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="px-3.5 py-2 rounded-lg bg-ambermech-500/10 border border-ambermech-500/30 text-ambermech-700 dark:text-ambermech-300 text-sm font-medium">Mechanical Production</span>
+          <span class="px-3.5 py-2 rounded-lg bg-ambermech-500/10 border border-ambermech-500/30 text-ambermech-700 dark:text-ambermech-300 text-sm font-medium">CNC Machine Operation</span>
+          <span class="px-3.5 py-2 rounded-lg bg-ambermech-500/10 border border-ambermech-500/30 text-ambermech-700 dark:text-ambermech-300 text-sm font-medium">CAD Drafting</span>
+          <span class="px-3.5 py-2 rounded-lg bg-ambermech-500/10 border border-ambermech-500/30 text-ambermech-700 dark:text-ambermech-300 text-sm font-medium">Quality Control</span>
+          <span class="px-3.5 py-2 rounded-lg bg-ambermech-500/10 border border-ambermech-500/30 text-ambermech-700 dark:text-ambermech-300 text-sm font-medium">Manufacturing</span>
+          <span class="px-3.5 py-2 rounded-lg bg-ambermech-500/10 border border-ambermech-500/30 text-ambermech-700 dark:text-ambermech-300 text-sm font-medium">Maintenance Engineering</span>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="bg-white dark:bg-steel-900 border border-steel-200 dark:border-steel-800 rounded-2xl p-6 space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-steel-200 dark:bg-steel-800 text-steel-700 dark:text-steel-300">05</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold">Professional Attributes</h2>
+        </div>
+        <p class="text-sm text-steel-600 dark:text-steel-400">
+          Core interpersonal and shop-floor strengths brought to engineering teams:
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800 text-sm font-medium text-center">Teamwork</div>
+          <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800 text-sm font-medium text-center">Communication</div>
+          <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800 text-sm font-medium text-center">Problem-solving</div>
+          <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800 text-sm font-medium text-center">Time Management</div>
+          <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800 text-sm font-medium text-center">Adaptability</div>
+          <div class="p-3 rounded-xl bg-steel-50 dark:bg-steel-950 border border-steel-200 dark:border-steel-800 text-sm font-medium text-center">Willingness to Learn</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Declaration Footer Card -->
+    <section id="contact" class="bg-steel-900 text-white rounded-2xl p-6 sm:p-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-ambermech-400">Contact & Opportunities</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">Ready to contribute to your engineering team.</h2>
+          <p class="text-steel-300 text-sm sm:text-base max-w-xl">
+            Available for entry-level roles, graduate/diploma apprenticeships, and industrial training in Mechanical Production, CAD Drafting, CNC Operation, and Maintenance.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a href="tel:+917994066730" class="flex items-center justify-between px-4 py-3 rounded-xl bg-steel-800 hover:bg-steel-700 border border-steel-700 transition-colors">
+            <span class="font-mono text-xs text-steel-400">PHONE</span>
+            <span class="font-mono font-semibold text-ambermech-400">+91 7994066730</span>
+          </a>
+          <a href="mailto:nasihmadampat17@gmail.com" class="flex items-center justify-between px-4 py-3 rounded-xl bg-steel-800 hover:bg-steel-700 border border-steel-700 transition-colors">
+            <span class="font-mono text-xs text-steel-400">EMAIL</span>
+            <span class="font-mono text-sm font-semibold text-white truncate">nasihmadampat17@gmail.com</span>
+          </a>
+          <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-steel-800/50 border border-steel-800">
+            <span class="font-mono text-xs text-steel-400">BASE</span>
+            <span class="font-mono text-sm text-steel-200">Kerala, India</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-steel-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-steel-400">
+        <p class="italic">"I hereby declare that the information provided above is true and correct to the best of my knowledge." — Nasih, Kerala</p>
+        <button onclick="openCvModal()" class="text-ambermech-400 font-mono hover:underline shrink-0">Open Printable Resume →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Printable CV Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-slate-900 w-full max-w-3xl rounded-xl shadow-2xl overflow-hidden my-8">
+      <!-- Modal Action Bar -->
+      <div class="no-print bg-slate-900 text-white px-6 py-3 flex items-center justify-between">
+        <span class="font-mono text-xs">PRINTABLE CURRICULUM VITAE</span>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded bg-ambermech-500 text-slate-950 font-semibold text-xs hover:opacity-90">
+            Print / Save as PDF
+          </button>
+          <button onclick="closeCvModal()" class="px-3 py-1.5 rounded bg-slate-800 text-slate-200 text-xs hover:bg-slate-700">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable CV Document -->
+      <div id="cv-printable-area" class="p-8 sm:p-10 space-y-5 text-sm leading-normal">
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">NASIH</h1>
+            <p class="font-semibold text-slate-700 tracking-wide uppercase text-xs mt-1">Diploma in Mechanical Engineering | Fresher</p>
+          </div>
+          <div class="text-xs text-slate-700 sm:text-right space-y-0.5">
+            <p>Kerala, India</p>
+            <p>7994066730 | nasihmadampat17@gmail.com</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Career Objective</h2>
+          <p class="text-slate-700">
+            Motivated final-year Diploma in Mechanical Engineering student seeking an entry-level opportunity in the engineering industry. Possess foundational knowledge of AutoCAD, CNC technology, workshop practices and MS Office. Eager to apply technical knowledge, gain practical industrial experience and contribute positively to an organization.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h2>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <div>
+                <p class="font-bold text-slate-900">Diploma in Mechanical Engineering</p>
+                <p class="text-slate-700">SSM Polytechnic College</p>
+              </div>
+              <div class="text-right">
+                <p class="font-semibold text-slate-800">Final Year - Pursuing</p>
+                <p class="text-slate-600 text-xs">Kerala</p>
+              </div>
+            </div>
+            <div class="flex justify-between">
+              <div>
+                <p class="font-bold text-slate-900">SSLC</p>
+                <p class="text-slate-700">PKMMHSS Higher Secondary School</p>
+              </div>
+              <div class="text-right">
+                <p class="font-semibold text-slate-800">Completed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h2>
+          <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-slate-700">
+            <div><strong class="text-slate-900">AutoCAD:</strong> Basic 2D drafting and engineering drawings.</div>
+            <div><strong class="text-slate-900">CNC Technology:</strong> Basic knowledge of CNC machines and machining processes.</div>
+            <div><strong class="text-slate-900">MS Office:</strong> Word, Excel and PowerPoint.</div>
+            <div><strong class="text-slate-900">Workshop Practices:</strong> Basic machining, fitting and workshop operations.</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Knowledge</h2>
+          <p class="text-slate-700">
+            Manufacturing Technology • Engineering Drawing • Machine Tools and Operations • Material Science • CNC Machining • Mechanical Maintenance • Workshop Technology
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Academic Project</h2>
+          <p class="font-bold text-slate-900">Automatic Vending Machine</p>
+          <p class="text-slate-700 mt-0.5">
+            An academic project focused on an automated vending system designed to dispense selected products through a user-operated process. The project provides an opportunity to apply engineering concepts and understand the basic operation of an automated dispensing machine.
+          </p>
+          <ul class="list-disc list-inside text-slate-700 mt-1.5 text-xs space-y-0.5">
+            <li><strong>Role:</strong> <span id="cv-role">Mechanical design, frame fabrication, and assembly testing</span></li>
+            <li><strong>Components:</strong> <span id="cv-components">Sheet metal enclosure, dispensing coils, DC geared motors, selection switches</span></li>
+            <li><strong>Operation:</strong> <span id="cv-operation">User selects item code → Control unit actuates motor rotation → Product drops into collection chute</span></li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Soft Skills</h2>
+            <p class="text-slate-700">Teamwork, Communication, Problem-solving, Time Management, Adaptability, Willingness to Learn</p>
+          </div>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Career Interests</h2>
+            <p class="text-slate-700">Mechanical Production, CNC Machine Operation, CAD Drafting, Quality Control, Manufacturing, Maintenance Engineering</p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-300 text-xs text-slate-700 flex justify-between items-end">
+          <p><strong>Declaration:</strong> I hereby declare that the information provided above is true and correct to the best of my knowledge.</p>
+          <p class="font-bold shrink-0 ml-4">Nasih | Place: Kerala</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Copy Contact Info
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    }
+
+    // Project Specification Customizer
+    function toggleProjectEditor() {
+      const form = document.getElementById('project-specs-form');
+      form.classList.toggle('hidden');
+    }
+
+    function saveProjectSpecs(e) {
+      e.preventDefault();
+      const role = document.getElementById('inp-role').value.trim();
+      const comp = document.getElementById('inp-components').value.trim();
+      const op = document.getElementById('inp-operation').value.trim();
+
+      document.getElementById('disp-role').textContent = role;
+      document.getElementById('disp-components').textContent = comp;
+      document.getElementById('disp-operation').textContent = op;
+
+      document.getElementById('cv-role').textContent = role;
+      document.getElementById('cv-components').textContent = comp;
+      document.getElementById('cv-operation').textContent = op;
+
+      toggleProjectEditor();
+    }
+
+    // Printable CV Modal
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.remove('hidden');
+    }
+
+    function closeCvModal() {
+      document.getElementById('cv-modal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
